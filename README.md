@@ -1,7 +1,7 @@
 # caffeinate+
-Small macOS command-line utility to keep your MacBook awake after you close the lid.
+Small macOS command-line utility to keep your MacBook awake even if you close the lid.
 Exit with `Ctrl+C` or `SIGTERM`.
-If the lid is still closed, the MacBook is put to sleep.
+If the lid is still closed, the MacBook is put to sleep. For unknown reasons, this takes some time.
 
 ## Build
 ```sh

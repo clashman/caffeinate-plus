@@ -42,13 +42,14 @@ bool lid_closed() {
 }
 
 void quit() {
-    if (sleep_disabled()) {
-        printf("Re-enabling sleep ...\n");
-        sleep_enable(true);
-    } else if (lid_closed()) {
+    printf("Re-enabling sleep ...\n");
+    sleep_enable(true);
+
+    if (lid_closed()) {
         printf("Going to sleep ...\n");
         sleep_now();
     }
+
     exit(EXIT_SUCCESS);
 }
 
@@ -64,13 +65,6 @@ int main() {
 
     printf("Disabling sleep ...\n");
     sleep_enable(false);
-
-    printf("Waiting for the lid to close ... ");
-    fflush(stdout);
-    while (!lid_closed()) sleep(1);
-    printf("done\n");
-
-    sleep_enable(true);  // Sleep can be re-enabled as soon as the lid is closed
 
     pause();
 }
